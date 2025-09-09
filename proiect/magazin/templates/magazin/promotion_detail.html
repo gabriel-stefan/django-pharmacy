@@ -1,0 +1,19 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>{{ promotion.name }}</h1>
+<p><strong>Descriere:</strong> {{ promotion.description }}</p>
+<p><strong>Mesaj:</strong> {{ promotion.message }}</p>
+<p><strong>Subiect email:</strong> {{ promotion.subject }}</p>
+<p><strong>Data expirare:</strong> {{ promotion.expiration_date }}</p>
+
+{% if promotion.categories.all %}
+<p><strong>Categorii vizate:</strong>
+    {% for category in promotion.categories.all %}
+        <a href="{% url 'category_detail' category.pk %}">{{ category.name }}</a>{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+{% endif %}
+
+<p><strong>Activ:</strong> {{ promotion.active|yesno:"Da,Nu" }}</p>
+{% endblock %}

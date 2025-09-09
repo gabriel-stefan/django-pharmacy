@@ -1,0 +1,11 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>Inregistrare Utilizator</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Inregistreaza-te</button>
+</form>
+{% endblock %}

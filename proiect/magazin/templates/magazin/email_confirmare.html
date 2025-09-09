@@ -1,0 +1,10 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h2>Bun venit, {{ user.first_name }} {{ user.last_name }}!</h2>
+<p>Username: {{ user.username }}</p>
+<p>Click pe link pentru a confirma e-mailul:</p>
+<a href="{{ confirm_url }}">{{ confirm_url }}</a>
+<br>
+<img src="{{ logo_url }}" alt="Logo site" width="200">
+{% endblock %}

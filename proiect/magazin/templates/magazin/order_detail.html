@@ -1,0 +1,10 @@
+<h1>Comanda #{{ order.id }}</h1>
+<p>Plasată la: {{ order.created_at }}</p>
+
+<ul>
+  {% for item in order.items.all %}
+    <li>{{ item.product.name }} - {{ item.quantity }} x {{ item.price }} RON = {{ item.subtotal }} RON</li>
+  {% endfor %}
+</ul>
+
+<p><b>Total:</b> {{ order.total_price }} RON</p>

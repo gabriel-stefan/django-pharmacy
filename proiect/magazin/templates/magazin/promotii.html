@@ -1,0 +1,45 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>Trimite promotii</h1>
+
+{% if success_message %}
+    <p style="color:green">{{ success_message }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        {{ form.name.label_tag }}<br>
+        {{ form.name }}
+    </p>
+
+    <p>
+        {{ form.subject.label_tag }}<br>
+        {{ form.subject }}
+    </p>
+
+    <p>
+        {{ form.message.label_tag }}<br>
+        {{ form.message }}
+    </p>
+
+    <p>
+        {{ form.expiration_date.label_tag }}<br>
+        {{ form.expiration_date }}
+    </p>
+
+    <p>
+        {{ form.categories.label_tag }}<br>
+        {{ form.categories }}
+    </p>
+
+    <p>
+        <label for="min_views">Numar minim vizualizari (K):</label><br>
+        <input type="number" name="min_views" value="1" min="1">
+    </p>
+
+    <button type="submit">Trimite promotii</button>
+</form>
+{% endblock %}

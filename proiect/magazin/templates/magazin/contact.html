@@ -1,0 +1,26 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>Trimite un mesaj</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {{ form.non_field_errors }}
+    
+    {% for field in form %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}*{% endif %}</label>
+        {{ field }}
+        {% if field.errors %}
+            <ul class="errorlist">
+                {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endfor %}
+
+    <button type="submit" class="btn">Trimite mesajul</button>
+</form>
+{% endblock %}
+

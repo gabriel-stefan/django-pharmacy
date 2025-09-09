@@ -1,0 +1,15 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Produs Adaugat</title>
+</head>
+<body>
+    <h1>Produsul "{{ product_name }}" a fost adaugat cu succes!</h1>
+    <a href="{% url 'add_product' %}">Adauga un alt produs</a>
+</body>
+</html>
+{% endblock %}

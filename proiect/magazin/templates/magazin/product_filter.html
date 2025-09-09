@@ -1,0 +1,43 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>Filtrare Produse</h1>
+
+<form id="filter-form">
+    {{ form.as_p }}
+    <button type="submit">Filtreaza</button>
+    <button type="button" id="reset-filters">Resetează filtre</button>
+</form>
+
+<div id="product-list">
+    {% include 'magazin/product_list.html' %}
+</div>
+
+<script>
+const form = document.getElementById('filter-form');
+const resetBtn = document.getElementById('reset-filters');
+
+function fetchProducts() {
+    const formData = new FormData(form);
+    const params = new URLSearchParams(formData);
+
+    fetch("{% url 'product_filter' %}?" + params.toString(), {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('product-list').innerHTML = data.html;
+    });
+}
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    fetchProducts();
+});
+
+resetBtn.addEventListener('click', function() {
+    form.reset();       
+    fetchProducts();    
+});
+</script>
+{% endblock %}

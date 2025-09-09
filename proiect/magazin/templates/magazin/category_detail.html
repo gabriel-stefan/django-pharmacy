@@ -1,0 +1,26 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>{{ category.name }}</h1>
+<p>{{ category.description }}</p>
+
+<h2>Produse in aceasta categorie:</h2>
+{% if products %}
+<ul class="product-list">
+    {% for product in products %}
+    <li>
+        <a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a>
+        - {{ product.price }} RON
+        - {% if product.available %}
+            <span class="available">Disponibil</span>
+          {% else %}
+            <span class="unavailable">Indisponibil</span>
+          {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="no-products">Nu exista produse disponibile în aceasta categorie.</p>
+{% endif %}
+
+{% endblock %}

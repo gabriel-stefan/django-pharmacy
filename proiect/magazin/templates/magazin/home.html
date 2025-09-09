@@ -1,0 +1,69 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>Pagina Home - Produse Disponibile</h1>
+
+<div id="banner-oferta" style="display:none; background-color:yellow; padding:20px; text-align:center; margin-bottom:20px; cursor:pointer;">
+    OFERTA REDUCERE 50%!
+</div>
+
+<div class="products">
+    {% for product in products %}
+        <div class="product-card" style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+            
+            <!-- Nume produs clickabil -->
+            <h2>
+                <a href="{% url 'product_detail' product.id %}" style="text-decoration:none; color:#00796b;">
+                    {{ product.name }}
+                </a>
+            </h2>
+
+            <!-- Imagine produs clickabil -->
+            {% if product.images.all %}
+                <a href="{% url 'product_detail' product.id %}">
+                    <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" style="max-width:100%; height:auto; margin-bottom:10px;">
+                </a>
+            {% else %}
+                <p>Fără imagine disponibilă</p>
+            {% endif %}
+
+            <p>Preț: {{ product.price }} RON</p>
+            <p>Stoc: {{ product.stock }}</p>
+            <p>Categorie: {{ product.category.name }}</p>
+
+            {% if product.stock > 0 %}
+                <form method="post" action="{% url 'add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn">Adaugă în coș</button>
+                </form>
+            {% else %}
+                <strong>Stoc epuizat</strong>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Nu există produse disponibile momentan.</p>
+    {% endfor %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const userLoggedIn = {{ request.user.is_authenticated|yesno:"true,false" }};
+    const banner = document.getElementById("banner-oferta");
+
+    if(userLoggedIn && Math.random() < 0.3) {  
+        banner.style.display = "block";
+
+        banner.addEventListener("click", function() {
+            fetch("{% url 'oferta_click' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                },
+            }).then(() => {
+                window.location.href = "{% url 'oferta_page' %}";
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

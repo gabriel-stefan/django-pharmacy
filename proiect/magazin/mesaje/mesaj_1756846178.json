@@ -1,0 +1,10 @@
+{
+    "nume": "Stefan",
+    "prenume": "Gabriel",
+    "email": "gabrielstefan04@gmail.com",
+    "tip_mesaj": "intrebare",
+    "subiect": "Intrebare",
+    "minim_zile_asteptare": 3,
+    "mesaj": "Am o problema cu un produs Stefan",
+    "varsta": "21 ani și 11 luni"
+}

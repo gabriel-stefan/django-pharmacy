@@ -1,0 +1,10 @@
+{% load static %}
+
+<h2>Salut, {{ user.first_name }}!</h2>
+<p>Promoție pentru Cosmetică!</p>
+<p>Detalii: {{ promotion.message }}</p>
+<p>Valabilă până la: {{ expiration_date }}</p>
+<p><a href="{% url 'home' %}">Pagina principală</a></p>
+<img src="{% static 'magazin/logo.jpg' %}" alt="Logo site" width="200">
+
+

@@ -1,0 +1,74 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>{{ product.name }}</h1>
+
+{% if product.images.all %}
+<div class="product-images" style="margin: 15px 0;">
+    {% for image in product.images.all %}
+        <img src="{{ image.image.url }}" alt="{{ image.alt_text }}" style="max-width:200px; margin-right:10px; margin-bottom:10px;">
+    {% endfor %}
+</div>
+{% endif %}
+
+<p><strong>Descriere:</strong> {{ product.description }}</p>
+<p><strong>Preț:</strong> {{ product.price }} RON</p>
+<p><strong>Stoc:</strong> {{ product.stock }}</p>
+<p><strong>Disponibil:</strong> {{ product.available|yesno:"Da,Nu" }}</p>
+<p><strong>Categorie:</strong> 
+    <a href="{% url 'category_detail' product.category.pk %}">{{ product.category.name }}</a>
+</p>
+
+{% if product.suppliers.all %}
+<p><strong>Furnizori:</strong>
+    {% for supplier in product.suppliers.all %}
+        {{ supplier.name }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+{% endif %}
+
+{% if product.tags.all %}
+<p><strong>Tag-uri:</strong>
+    {% for tag in product.tags.all %}
+        {{ tag.name }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+{% endif %}
+
+{% if product.prospect %}
+<h3>Prospect:</h3>
+<ul>
+    <li><strong>Indicații:</strong> {{ product.prospect.indications }}</li>
+    <li><strong>Dozaj:</strong> {{ product.prospect.dosage }}</li>
+    <li><strong>Efecte secundare:</strong> {{ product.prospect.side_effects }}</li>
+    <li><strong>Contraindicații:</strong> {{ product.prospect.contraindications }}</li>
+    <li><strong>Depozitare:</strong> {{ product.prospect.storage }}</li>
+</ul>
+{% endif %}
+
+<hr>
+
+<h3>Coș de cumpărături</h3>
+
+{% if product.stock > 0 %}
+    {% if in_cart %}
+        <p style="color:green;">Acest produs este deja în coș.</p>
+        <div class="cart-buttons">
+            <a href="{% url 'cart_detail' %}" class="btn btn-view-cart">Vezi coș</a>
+            
+            <form method="post" action="{% url 'remove_from_cart' cart_item.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-remove-cart">Șterge din coș</button>
+            </form>
+        </div>
+    {% else %}
+        <form method="post" action="{% url 'add_to_cart' product.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-add-cart">Adaugă în coș</button>
+        </form>
+    {% endif %}
+{% else %}
+    <p style="color:red;"><strong>Stoc epuizat</strong></p>
+{% endif %}
+
+{% endblock %}

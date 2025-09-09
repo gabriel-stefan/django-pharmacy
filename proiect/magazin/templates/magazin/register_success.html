@@ -1,0 +1,7 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>Inregistrare reusita!</h1>
+<p>Utilizatorul <strong>{{ user.username }}</strong> a fost creat cu succes.</p>
+<a href="{% url 'login' %}">Autentifica-te</a>
+{% endblock %}

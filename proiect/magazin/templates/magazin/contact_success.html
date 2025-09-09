@@ -1,0 +1,17 @@
+{% extends 'magazin/base.html' %}
+
+{% block content %}
+<h1>Mesajul a fost trimis cu succes!</h1>
+<p class="success">Datele tale au fost salvate.</p>
+
+<div class="data">
+    <h3>Detalii mesaj:</h3>
+    <ul>
+        {% for key, value in data.items %}
+            <li><strong>{{ key|capfirst }}:</strong> {{ value }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<p><a href="{% url 'contact' %}" class="btn">Trimite un alt mesaj</a></p>
+{% endblock %}

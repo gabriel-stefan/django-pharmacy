@@ -1,0 +1,56 @@
+    {% extends "magazin/base.html" %}
+
+    {% block content %}
+    <h2>Coșul meu</h2>
+
+    {% if items %}
+        <table class="cart-table">
+            <tr>
+                <th>Produs</th>
+                <th>Pret</th>
+                <th>Cantitate</th>
+                <th>Total</th>
+                <th>Actiuni</th>
+            </tr>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.product.price }} RON</td>
+                <td>
+                    <form method="post" action="{% url 'decrease_quantity' item.id %}" class="quantity-form">
+                        {% csrf_token %}
+                        <button type="submit">-</button>
+                    </form>
+
+                    {{ item.quantity }}
+
+                    <form method="post" action="{% url 'increase_quantity' item.id %}" class="quantity-form">
+                        {% csrf_token %}
+                        <button type="submit">+</button>
+                    </form>
+
+                    <form method="post" action="{% url 'update_quantity' item.id %}" class="quantity-form">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}">
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+                <td>{{ item.total }} RON</td>
+                <td>
+                    <form method="post" action="{% url 'remove_from_cart' item.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Sterge</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <h3>Total general: {{ total }} RON</h3>
+        <a href="{% url 'place_order' %}" class="btn">Cumpara</a>
+    {% else %}
+        <p>Cosul este gol.</p>
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back-link">Inapoi la produse</a>
+    {% endblock %}
